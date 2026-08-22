@@ -187,6 +187,21 @@ header.site{position:sticky;top:14px;z-index:50;margin-top:14px}
 .add:hover{background:#111;color:#fff;transform:translateY(-2px)}
 .add svg{width:15px;height:15px}
 
+
+/* ---------- منتجات سلة الحقيقية ---------- */
+.real-products{
+  padding:1rem;
+  border-radius:26px;
+  overflow:hidden;
+}
+.real-products salla-products-list{
+  display:block;
+  width:100%;
+}
+@media (max-width:640px){
+  .real-products{padding:.65rem;border-radius:20px}
+}
+
 /* ---------- الفوتر ---------- */
 footer.site{margin:1rem auto 2rem;max-width:1100px;padding-inline:20px}
 .foot{padding:1.2rem 1.4rem;display:flex;align-items:center;gap:1.2rem;flex-wrap:wrap;border-radius:22px;font-size:.85rem;color:var(--ink-60)}
@@ -282,72 +297,15 @@ footer.site{margin:1rem auto 2rem;max-width:1100px;padding-inline:20px}
   </div>
 </section>
 
-<!-- ══════════ ③ الأكثر مبيعا ══════════ -->
+<!-- ══════════ ③ منتجات سلة الحقيقية ══════════ -->
 <section class="best wrap" id="best">
-  <h2 class="sec-title">الأكثر مبيعا</h2>
-  <div class="grid">
+  <h2 class="sec-title">تسوق النظارات</h2>
 
-    <!-- ✂ لكل منتج: استبدل الرسمة بـ <img src="رابط-PNG-النظارة"> وعدّل الاسم والسعر والمقاس والرابط -->
-    <div class="p-card glass">
-      <div class="shot">
-        <svg viewBox="0 0 150 52" fill="none" stroke="#111417" stroke-width="3.6">
-          <circle cx="38" cy="30" r="17" fill="rgba(0,0,0,.08)"/><circle cx="112" cy="30" r="17" fill="rgba(0,0,0,.08)"/>
-          <path d="M55 28 q20 -10 40 0" stroke-width="4"/><path d="M21 26 L6 20 M129 26 L144 20" stroke-linecap="round"/>
-        </svg>
-      </div>
-      <span class="chip ltr">139 mm · <b>S</b></span>
-      <div class="meta"><span class="name">مرجان</span><span class="price">199 ر.س</span></div>
-      <button class="add btn">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l1.5 13h-15z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
-        أضف للسلة
-      </button>
-    </div>
-
-    <div class="p-card glass">
-      <div class="shot">
-        <svg viewBox="0 0 150 52" fill="none" stroke="#111417" stroke-width="3.6">
-          <rect x="18" y="14" width="42" height="30" rx="8" fill="rgba(0,0,0,.08)"/><rect x="90" y="14" width="42" height="30" rx="8" fill="rgba(0,0,0,.08)"/>
-          <path d="M60 24 q15 -8 30 0" stroke-width="4"/><path d="M18 24 L4 18 M132 24 L146 18" stroke-linecap="round"/>
-        </svg>
-      </div>
-      <span class="chip ltr">142 mm · <b>M</b></span>
-      <div class="meta"><span class="name">صاري</span><span class="price">229 ر.س</span></div>
-      <button class="add btn">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l1.5 13h-15z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
-        أضف للسلة
-      </button>
-    </div>
-
-    <div class="p-card glass">
-      <div class="shot">
-        <svg viewBox="0 0 150 52" fill="none" stroke="#111417" stroke-width="3.6">
-          <path d="M14 18 h50 v8 q0 20 -20 20 h-12 q-18 0 -18 -22 z" fill="rgba(0,0,0,.08)"/><path d="M86 18 h50 v6 q0 22 -18 22 h-12 q-20 0 -20 -20 z" fill="rgba(0,0,0,.08)"/>
-          <path d="M64 22 q11 -7 22 0" stroke-width="4"/><path d="M14 22 L3 17 M136 22 L147 17" stroke-linecap="round"/>
-        </svg>
-      </div>
-      <span class="chip ltr">143 mm · <b>M</b></span>
-      <div class="meta"><span class="name">شراع</span><span class="price">249 ر.س</span></div>
-      <button class="add btn">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l1.5 13h-15z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
-        أضف للسلة
-      </button>
-    </div>
-
-    <div class="p-card glass">
-      <div class="shot">
-        <svg viewBox="0 0 150 52" fill="none" stroke="#111417" stroke-width="3.6">
-          <path d="M20 16 a19 16 0 1 0 38 2 l-2 -4 z" fill="rgba(0,0,0,.08)"/><path d="M92 16 a19 16 0 1 0 38 2 l-2 -4 z" fill="rgba(0,0,0,.08)"/>
-          <path d="M58 22 q17 -9 34 0" stroke-width="4"/><path d="M20 22 L5 17 M130 22 L145 17" stroke-linecap="round"/>
-        </svg>
-      </div>
-      <span class="chip ltr">147 mm · <b>L</b></span>
-      <div class="meta"><span class="name">أطلس</span><span class="price">259 ر.س</span></div>
-      <button class="add btn">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l1.5 13h-15z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
-        أضف للسلة
-      </button>
-    </div>
-
+  <div class="real-products glass">
+    <salla-products-list
+      source="latest"
+      limit="8">
+    </salla-products-list>
   </div>
 </section>
 
