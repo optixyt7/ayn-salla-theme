@@ -4,6 +4,124 @@
 <style>
 
 /* توافق صفحة AYN مع قالب Salla Raed */
+
+/* ===== إصلاح ترتيب معرض المنتج ومنع التداخل ===== */
+.ayn-product-page,
+.ayn-product-page *{box-sizing:border-box;}
+
+.ayn-product-page .product{
+  grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);
+  width:100%;
+}
+
+.ayn-product-page .gallery,
+.ayn-product-page .info{
+  min-width:0;
+  max-width:100%;
+  width:100%;
+}
+
+.ayn-product-page .gallery{
+  position:relative;
+  z-index:1;
+  overflow:hidden;
+}
+
+.ayn-product-page .info{
+  position:relative;
+  z-index:2;
+  overflow:hidden;
+}
+
+.ayn-product-page .gallery .main{
+  width:100%;
+  min-width:0;
+  aspect-ratio:4/3;
+  padding:1.15rem;
+}
+
+.ayn-product-page .gallery .main img{
+  width:100%;
+  height:100%;
+  max-width:100%;
+  max-height:100%;
+  object-fit:contain;
+}
+
+/* الصور المصغرة في صف أفقي بدل نزولها كشبكة كبيرة */
+.ayn-product-page .thumbs{
+  display:flex;
+  grid-template-columns:none;
+  gap:.65rem;
+  width:100%;
+  max-width:100%;
+  overflow-x:auto;
+  overflow-y:hidden;
+  padding:.1rem .1rem .45rem;
+  scrollbar-width:thin;
+  scroll-snap-type:x proximity;
+}
+
+.ayn-product-page .thumb{
+  flex:0 0 88px;
+  width:88px;
+  min-width:88px;
+  aspect-ratio:1/1;
+  padding:.45rem;
+  scroll-snap-align:start;
+}
+
+.ayn-product-page .thumb img{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+}
+
+/* زر الشراء يبقى داخل عمود المعلومات ولا يغطي المعرض */
+.ayn-product-page .buy{
+  position:relative;
+  z-index:3;
+  width:100%;
+  min-width:0;
+}
+
+.ayn-product-page .buy salla-add-product-button{
+  display:block;
+  flex:1 1 0;
+  min-width:0;
+  position:relative;
+  z-index:1;
+}
+
+.ayn-product-page .ayn-qty-wrap,
+.ayn-product-page .fav{
+  flex:0 0 auto;
+}
+
+/* نكدّس العمودين أبكر في المساحات الضيقة مثل محرر سلة */
+@media (max-width:980px){
+  .ayn-product-page .product{
+    grid-template-columns:1fr;
+  }
+  .ayn-product-page .gallery{
+    order:1;
+  }
+  .ayn-product-page .info{
+    order:2;
+  }
+  .ayn-product-page .gallery .main{
+    aspect-ratio:4/3;
+  }
+}
+
+@media (max-width:560px){
+  .ayn-product-page .thumb{
+    flex-basis:72px;
+    width:72px;
+    min-width:72px;
+  }
+}
+
 .app-inner > header,
 .app-inner > footer{display:none!important;}
 #main-content{display:block!important;margin:0!important;padding:0!important;max-width:none!important;width:100%!important;}
@@ -359,7 +477,6 @@ footer.site{margin:0 auto 2rem;max-width:1100px;padding-inline:20px}
           <salla-add-product-button
             data-testid="store-product-add-to-cart"
             {{ product.can_quick_buy ? 'quick-buy' : '' }}
-            {{ theme.settings.get('sticky_add_to_cart') ? 'support-sticky-bar' : '' }}
             {{ product.is_require_shipping ? 'required-shipping' : '' }}
             {{ product.has_preorder_campaign ? 'has-pre-order' : '' }}
             amount="{{ product.base_currency_price }}"
